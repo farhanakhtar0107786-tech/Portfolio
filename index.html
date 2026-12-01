@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Md Farhan Ansari | Personal Portfolio</title>
+
+  <meta
+    name="description"
+    content="Md Farhan Ansari — Computer Science student with Python, web development and Figma skills. Exploring software, UI/UX and business development opportunities."
+  >
+
+  <meta name="theme-color" content="#080d19">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #080d19;
+      --surface: #10192b;
+      --text: #edf3ff;
+      --muted: #abb9cf;
+      --cyan: #67e8f9;
+      --purple: #a78bfa;
+      --border: rgba(173, 193, 225, 0.17);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse at 85% 5%,
+          rgba(65, 85, 180, 0.2),
+          transparent 45%
+        ),
+        radial-gradient(
+          ellipse at 5% 55%,
+          rgba(21, 94, 117, 0.15),
+          transparent 40%
+        );
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    ::selection {
+      background: var(--cyan);
+      color: var(--background);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 5px;
+    }
+
+    .container {
+      width: min(1140px, 90%);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      background: var(--cyan);
+      color: var(--background);
+      padding: 10px 18px;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 13, 25, 0.95);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 21px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-button {
+      display: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+
+    /* Shared layout */
+
+    section {
+      padding: 76px 0;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 2.3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .two-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      min-width: 0;
+      padding: 27px;
+      background: linear-gradient(140deg, #111b2e, #0d1423);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(103, 232, 249, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: #c6d6ec;
+      font-size: 0.77rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 21px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .button.primary {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #081019;
+    }
+
+    .button.primary:hover {
+      background: #a5f3fc;
+    }
+
+    .small {
+      font-size: 0.88rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 9px;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(20, 83, 45, 0.2);
+      border: 1px solid rgba(134, 239, 172, 0.25);
+      border-radius: 30px;
+      color: #a7f3bd;
+      padding: 7px 13px;
+      margin-bottom: 24px;
+      font-size: 0.78rem;
+    }
+
+    .availability::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #86efac;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+      letter-spacing: -2.5px;
+      margin-bottom: 22px;
+    }
+
+    .hero-role {
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .hero-description {
+      max-width: 590px;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 25px;
+      font-size: 0.9rem;
+    }
+
+    .socials a {
+      color: var(--muted);
+    }
+
+    .socials a:hover {
+      color: var(--cyan);
+    }
+
+    .profile-card {
+      min-width: 0;
+      padding: 32px;
+      background: linear-gradient(145deg, #15223a, #0e1525);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 30px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f87171;
+    }
+
+    .window-dots span:nth-child(2) {
+      background: #facc15;
+    }
+
+    .window-dots span:nth-child(3) {
+      background: #4ade80;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 23px;
+      border: 1px solid rgba(103, 232, 249, 0.3);
+      border-radius: 28px;
+      background: linear-gradient(135deg, #164e63, #312e81);
+      color: var(--cyan);
+      font-size: 2.6rem;
+      font-weight: 800;
+    }
+
+    .profile-card h2 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-card p {
+      font-size: 0.9rem;
+    }
+
+    .code-lines {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 23px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 2;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .code-lines span {
+      color: var(--cyan);
+    }
+
+    /* Career interests */
+
+    .interest-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: rgba(103, 232, 249, 0.09);
+      color: var(--cyan);
+      font-family: ui-monospace, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .design-card {
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .design-card .interest-icon {
+      color: #c4b5fd;
+      background: rgba(167, 139, 250, 0.12);
+    }
+
+    .business-card {
+      border-color: rgba(134, 239, 172, 0.25);
+    }
+
+    .business-card .interest-icon {
+      color: #86efac;
+      background: rgba(134, 239, 172, 0.09);
+    }
+
+    /* Projects */
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-number {
+      color: var(--cyan);
+      font-size: 0.72rem;
+      letter-spacing: 1.4px;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      margin-top: 18px;
+    }
+
+    .project-card .tags {
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    .status {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      color: #86efac;
+      background: rgba(20, 83, 45, 0.3);
+      font-size: 0.72rem;
+    }
+
+    .status.progress {
+      color: #fde68a;
+      background: rgba(120, 83, 12, 0.3);
+    }
+
+    /* Experience and certifications */
+
+    .timeline {
+      display: grid;
+      gap: 24px;
+      margin-left: 8px;
+      padding-left: 30px;
+      border-left: 1px solid rgba(103, 232, 249, 0.3);
+    }
+
+    .timeline .card {
+      position: relative;
+    }
+
+    .timeline .card::before {
+      content: "";
+      position: absolute;
+      top: 32px;
+      left: -37px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--background);
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .date {
+      color: var(--cyan);
+      font-size: 0.79rem;
+      margin-bottom: 10px;
+    }
+
+    .organization {
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .cert-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .cert {
+      padding: 21px 24px;
+      background: rgba(16, 25, 43, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .cert h3 {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 7px;
+    }
+
+    .cert p {
+      font-size: 0.85rem;
+      margin-bottom: 0;
+    }
+
+    /* Contact and footer */
+
+    .contact-panel {
+      padding: clamp(25px, 5vw, 55px);
+      background: linear-gradient(125deg, #14243b, #161831);
+      border: 1px solid rgba(103, 232, 249, 0.23);
+      border-radius: 25px;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+
+    .contact-panel > p {
+      max-width: 760px;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 13px;
+      margin: 27px 0;
+    }
+
+    .contact-details a {
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    /* Progressive animation: content is visible without JavaScript */
+
+    .reveal.animate-in {
+      animation: enter 0.6s ease both;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 980px) {
+      .hero {
+        gap: 30px;
+      }
+
+      .three-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      section {
+        padding: 55px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .profile-card {
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .two-cols,
+      .three-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        flex-wrap: wrap;
+        padding-block: 16px;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 17px;
+        padding-bottom: 8px;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .js .menu-button {
+        display: block;
+      }
+
+      .js .nav-links {
+        display: none;
+      }
+
+      .js .nav-links.open {
+        display: flex;
+      }
+
+      .card {
+        padding: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="container navbar" aria-label="Main navigation">
+      <a class="logo" href="#home">
+        Farhan<span>.dev</span>
+      </a>
+
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        Menu
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HOME -->
+    <section class="container hero" id="home">
+      <div class="reveal">
+        <div class="availability">
+          Open to entry-level opportunities
+        </div>
+
+        <p class="eyebrow">
+          Development · Design · Client Solutions
+        </p>
+
+        <h1>
+          Hi, I'm Farhan.<br>
+          <span class="gradient">I build & learn.</span>
+        </h1>
+
+        <p class="hero-role">
+          Software & Python Developer | Aspiring UI/UX Designer
+        </p>
+
+        <p class="hero-description">
+          I'm Md Farhan Ansari, a Computer Science student with
+          an interest in building practical software, designing
+          user-friendly interfaces and helping clients find
+          suitable solutions.
+        </p>
+
+        <p class="small">
+          Also exploring Business Development, Sales and
+          Customer Support opportunities.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="#projects">
+            Explore My Projects ↗
+          </a>
+
+          <a class="button" href="#contact">
+            Let's Connect
+          </a>
+        </div>
+
+        <div class="socials">
+          <a
+            href="https://www.linkedin.com/in/md-farhan-ansari-90594627a"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Farhan's LinkedIn profile in a new tab"
+          >
+            LinkedIn ↗
+          </a>
+
+          <a
+            href="https://github.com/farhanakhtar0107786-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Farhan's GitHub profile in a new tab"
+          >
+            GitHub ↗
+          </a>
+
+          <a href="mailto:farhanakhtar0107786@gmail.com">
+            Email ↗
+          </a>
+        </div>
+      </div>
+
+      <aside class="profile-card reveal" aria-label="Profile overview">
+        <div class="window-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="avatar" aria-hidden="true">FA</div>
+
+        <h2>Md Farhan Ansari</h2>
+
+        <p>
+          Computer Science & Engineering<br>
+          Saran, Bihar, India
+        </p>
+
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Web Development</span>
+          <span class="tag">Figma</span>
+        </div>
+
+        <div class="code-lines">
+          <div>
+            <span>focus:</span> "Technology + People"
+          </div>
+          <div>
+            <span>exploring:</span> ["UI/UX", "Business Development"]
+          </div>
+          <div>
+            <span>working_on:</span> "Gesture Ludo"
+          </div>
+          <div>
+            <span>mindset:</span> "Learn. Build. Improve."
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="container" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / About Me</p>
+        <h2>Technical curiosity.<br>People-focused interests.</h2>
+      </div>
+
+      <div class="grid two-cols">
+        <article class="card reveal">
+          <h3>Who I Am</h3>
+
+          <p>
+            I'm pursuing a B.Tech in Computer Science and Engineering
+            at Ambalika Institute of Management and Technology,
+            Lucknow. My hands-on experience includes programming,
+            application development, data handling and web technologies.
+          </p>
+
+          <p>
+            My projects include student performance prediction
+            using machine learning and an automatic irrigation
+            prototype for rooftop gardening.
+          </p>
+
+          <p>
+            I also work with Figma, am interested in UI/UX design
+            and am currently developing Gesture Ludo.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h3>What I'm Looking For</h3>
+
+          <p>
+            I'm seeking entry-level opportunities in Software
+            Engineering, Software Development, Python Development
+            and UI/UX Design.
+          </p>
+
+          <p>
+            I'm also interested in Business Development, Sales,
+            Customer Support and Client Solutions roles—especially
+            work involving understanding customer needs, explaining
+            products and helping clients find suitable solutions.
+          </p>
+
+          <p>
+            I want to apply my technical knowledge while developing
+            my communication, customer relationship and business skills.
+          </p>
+
+          <div class="tags">
+            <span class="tag">B.Tech CSE · 2027</span>
+            <span class="tag">SGPA 7.9/10 · Till Semester 6</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAREER INTERESTS -->
+    <section class="container" id="interests">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / Career Interests</p>
+        <h2>Where I'd like to contribute.</h2>
+        <p>
+          Exploring opportunities across technology, design
+          and customer-facing roles.
+        </p>
+      </div>
+
+      <div class="grid three-cols">
+        <article class="card reveal">
+          <div class="interest-icon" aria-hidden="true">&lt;/&gt;</div>
+
+          <h3>Software Development</h3>
+
+          <p>
+            Applying programming, web development and database
+            knowledge to practical software problems.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Software Engineer</span>
+            <span class="tag">Software Developer</span>
+            <span class="tag">Python Developer</span>
+          </div>
+        </article>
+
+        <article class="card design-card reveal">
+          <div class="interest-icon" aria-hidden="true">UI</div>
+
+          <h3>UI/UX Design</h3>
+
+          <p>
+            Using Figma and developing my design skills to
+            create clear, useful and user-friendly interfaces.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Figma</span>
+            <span class="tag">UI/UX Opportunities</span>
+            <span class="tag">User-Friendly Design</span>
+          </div>
+        </article>
+
+        <article class="card business-card reveal">
+          <div class="interest-icon" aria-hidden="true">BD</div>
+
+          <h3>Business & Client Solutions</h3>
+
+          <p>
+            Interested in understanding client needs, explaining
+            products and services, supporting customers and
+            suggesting suitable solutions.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Business Development</span>
+            <span class="tag">Sales</span>
+            <span class="tag">Customer Support</span>
+            <span class="tag">Client Solutions</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="container" id="skills">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / Skills & Tools</p>
+        <h2>My technical toolkit.</h2>
+        <p>
+          Languages, tools and computer science fundamentals
+          I work with.
+        </p>
+      </div>
+
+      <div class="grid three-cols">
+        <article class="card reveal">
+          <h3>Programming Languages</h3>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">C</span>
+            <span class="tag">C++</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Web Technologies</h3>
+
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="card design-card reveal">
+          <h3>Design Tool</h3>
+
+          <div class="tags">
+            <span class="tag">Figma</span>
+          </div>
+
+          <p class="small" style="margin-top: 16px;">
+            Interested in applying Figma skills to UI/UX design
+            and continuing to learn interface design.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <h3>Databases</h3>
+
+          <div class="tags">
+            <span class="tag">SQL</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Python & Machine Learning</h3>
+
+          <div class="tags">
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Streamlit</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Core Computer Science</h3>
+
+          <div class="tags">
+            <span class="tag">OOP</span>
+            <span class="tag">Data Structures & Algorithms</span>
+            <span class="tag">DBMS</span>
+            <span class="tag">Operating Systems</span>
+            <span class="tag">Computer Networks</span>
+            <span class="tag">Software Engineering</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Developer Tools</h3>
+
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">PyCharm</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">Google Colab</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="container" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / Projects</p>
+        <h2>Learning through building.</h2>
+        <p>
+          Practical projects exploring data, automation
+          and interactive experiences.
+        </p>
+      </div>
+
+      <div class="grid three-cols">
+        <article class="card project-card reveal">
+          <span class="project-number">
+            PROJECT 01 / MACHINE LEARNING
+          </span>
+
+          <h3>Student Performance Prediction</h3>
+
+          <p>
+            A machine-learning project to predict students'
+            final academic performance.
+          </p>
+
+          <ul>
+            <li>
+              Performed data preprocessing and feature selection.
+            </li>
+            <li>
+              Used train-test splitting, model training and
+              evaluation with Scikit-learn.
+            </li>
+            <li>
+              Used Pandas and NumPy for data preparation,
+              and MAE and R² for evaluation.
+            </li>
+            <li>
+              Identified scope for future career-direction
+              suggestions based on skills and performance.
+            </li>
+          </ul>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <span class="project-number">
+            PROJECT 02 / IoT
+          </span>
+
+          <h3>Rooftop Gardening & Automatic Irrigation</h3>
+
+          <p>
+            A functional rooftop gardening prototype developed
+            during an onsite internship.
+          </p>
+
+          <ul>
+            <li>
+              Worked on automatic irrigation and water management.
+            </li>
+            <li>
+              Explored plant monitoring and a basic
+              mobile-app control concept.
+            </li>
+            <li>
+              Applied IoT, practical prototyping and design thinking.
+            </li>
+            <li>
+              Focused on sustainable urban agriculture.
+            </li>
+          </ul>
+
+          <div class="tags">
+            <span class="tag">IoT</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Prototyping</span>
+            <span class="tag">Design Thinking</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <span class="project-number">
+            PROJECT 03 / INTERACTIVE GAME
+          </span>
+
+          <h3>Gesture Ludo</h3>
+
+          <span class="status progress">
+            In Progress
+          </span>
+
+          <p>
+            Currently working on Gesture Ludo, a project exploring
+            gesture-based interaction for a Ludo game.
+          </p>
+
+          <p>
+            Development is ongoing, with a focus on exploring
+            an interactive way to play using gestures.
+          </p>
+
+          <p class="small">
+            Implementation details, a demo and repository
+            links will be added when ready.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Gesture-Based Interaction</span>
+            <span class="tag">Ludo</span>
+            <span class="tag">Work in Progress</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="actions">
+        <a
+          class="button"
+          href="https://github.com/farhanakhtar0107786-tech"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit My GitHub ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="container" id="experience">
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 / Experience</p>
+        <h2>Hands-on learning.</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="card reveal">
+          <p class="date">DECEMBER 2025</p>
+
+          <h3>Full Stack Web Journey</h3>
+
+          <p class="organization">
+            Softpro India · Lucknow
+          </p>
+
+          <ul>
+            <li>
+              Gained hands-on exposure to front-end and
+              basic back-end development concepts.
+            </li>
+            <li>
+              Practiced website development workflows and
+              explored the complete web development process.
+            </li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <p class="date">AUGUST – SEPTEMBER 2025</p>
+
+          <h3>RPDT Onsite Intern</h3>
+
+          <p class="organization">
+            Kalam Pragati Makex · AKTU Lucknow
+          </p>
+
+          <ul>
+            <li>
+              Designed and developed a functional rooftop
+              gardening prototype.
+            </li>
+            <li>
+              Worked on plant-care monitoring, an app concept,
+              water management and practical prototyping.
+            </li>
+            <li>
+              Applied design thinking and innovation to
+              develop an eco-friendly solution.
+            </li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <p class="date">AUGUST – SEPTEMBER 2025</p>
+
+          <h3>Python Intern</h3>
+
+          <p class="organization">Code Tech IT</p>
+
+          <ul>
+            <li>
+              Worked with Python programming for application
+              development and data handling.
+            </li>
+            <li>
+              Implemented programming logic, basic automation,
+              scripting and problem-solving solutions.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="container" id="education">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / Education</p>
+        <h2>Academic foundation.</h2>
+      </div>
+
+      <div class="grid two-cols">
+        <article class="card reveal">
+          <p class="date">
+            AUGUST 2023 – JULY 2027 · EXPECTED
+          </p>
+
+          <h3>B.Tech — Computer Science & Engineering</h3>
+
+          <p>
+            Ambalika Institute of Management and Technology,
+            Lucknow
+          </p>
+
+          <div class="tags">
+            <span class="tag">
+              SGPA: 7.9/10 · Till 6th Semester
+            </span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <p class="date">MARCH 2019 – APRIL 2023</p>
+
+          <h3>Secondary & Higher Secondary</h3>
+
+          <p>
+            Public High School Cum Inter College<br>
+            Science — Mathematics
+          </p>
+
+          <div class="tags">
+            <span class="tag">Secondary: 61.2%</span>
+            <span class="tag">Higher Secondary: 63.6%</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="container" id="certifications">
+      <div class="section-heading reveal">
+        <p class="eyebrow">07 / Certifications</p>
+        <h2>Continuing to grow.</h2>
+      </div>
+
+      <div class="cert-list">
+        <article class="cert reveal">
+          <h3>
+            AI+X: From Data Engineering to Agentic Intelligence
+          </h3>
+          <p>
+            IEEE India Council & MathWorks · Five-Day
+            MATLAB/Simulink Workshop · July 2026
+          </p>
+        </article>
+
+        <article class="cert reveal">
+          <h3>Exploratory Data Analysis</h3>
+          <p>
+            FutureSkills Prime / NASSCOM · June 2026
+          </p>
+        </article>
+
+        <article class="cert reveal">
+          <h3>
+            LLM for Young Developers — Foundational Course
+          </h3>
+          <p>
+            FutureSkills Prime / NASSCOM · February 2026
+          </p>
+        </article>
+
+        <article class="cert reveal">
+          <h3>Python 3.4.3</h3>
+          <p>
+            Spoken Tutorial, IIT Bombay · November 2025
+          </p>
+        </article>
+
+        <article class="cert reveal">
+          <h3>RPDT</h3>
+          <p>
+            Kalam Pragati Makex · September 2025
+          </p>
+        </article>
+
+        <article class="cert reveal">
+          <h3>Python Programming</h3>
+          <p>
+            Code Tech IT Solutions · September 2025
+          </p>
+        </article>
+
+        <article class="cert reveal">
+          <h3>AI Foundation</h3>
+          <p>
+            Oracle University · August 2025
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="container" id="training">
+      <div class="section-heading reveal">
+        <p class="eyebrow">08 / Training & Programmes</p>
+        <h2>Beyond the classroom.</h2>
+      </div>
+
+      <div class="grid two-cols">
+        <article class="card reveal">
+          <span class="status">Completed</span>
+          <h3>Virtual Internship Program</h3>
+          <p>IBM PBEL · June–August 2026</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="status">Completed</span>
+          <h3>Course on Space Science</h3>
+          <p>IIRS–ISRO · 2026</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="status">Completed</span>
+          <h3>Climate Change Induced Disasters</h3>
+          <p>IIRS–ISRO · Outreach Programme · 2026</p>
+        </article>
+
+        <article class="card reveal">
+          <p class="date">SEPTEMBER 2025</p>
+
+          <h3>
+            IoT for Next Generation Intelligent Systems
+            & Applications
+          </h3>
+
+          <p>
+            Softpro India · Faculty Development Program
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="container" id="achievements">
+      <div class="section-heading reveal">
+        <p class="eyebrow">09 / Achievements</p>
+        <h2>Milestones along the way.</h2>
+      </div>
+
+      <div class="grid three-cols">
+        <article class="card reveal">
+          <p class="eyebrow">Top 21%</p>
+
+          <h3>Python & Data Structures Assessment</h3>
+
+          <p>
+            EISystems Technologies / RoboKwik · May 2026
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <p class="eyebrow">3rd Position</p>
+
+          <h3>Caption Writing — INSPIRUS</h3>
+
+          <p>
+            Certificate of Excellence · November 2025
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <p class="eyebrow">Role Selection</p>
+
+          <h3>Selected for a Full-Time Role</h3>
+
+          <p>
+            DIFMO Pvt. Ltd. · Selected; did not join.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="container" id="contact">
+      <div class="contact-panel reveal">
+        <p class="eyebrow">10 / Get In Touch</p>
+
+        <h2>
+          Have an opportunity?<br>
+          <span class="gradient">Let's connect.</span>
+        </h2>
+
+        <p>
+          I'm exploring entry-level roles in Software Engineering,
+          Software Development, Python Development and UI/UX Design,
+          as well as Business Development, Sales, Customer Support
+          and Client Solutions.
+        </p>
+
+        <p>
+          Whether your team builds software or helps customers
+          get the most from a product, I'd welcome the opportunity
+          to learn, contribute and grow.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Software Development</span>
+          <span class="tag">Python</span>
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Business Development</span>
+          <span class="tag">Sales</span>
+          <span class="tag">Customer Support</span>
+          <span class="tag">Client Solutions</span>
+        </div>
+
+        <div class="contact-details">
+          <div>
+            Email:
+            <a href="mailto:farhanakhtar0107786@gmail.com">
+              farhanakhtar0107786@gmail.com
+            </a>
+          </div>
+
+          <div>
+            Phone:
+            <a href="tel:+919546151686">
+              +91 9546151686
+            </a>
+          </div>
+
+          <div>
+            Location: Saran, Bihar, India
+          </div>
+        </div>
+
+        <div class="actions">
+          <a
+            class="button primary"
+            href="mailto:farhanakhtar0107786@gmail.com"
+          >
+            Send an Email ↗
+          </a>
+
+          <a
+            class="button"
+            href="https://www.linkedin.com/in/md-farhan-ansari-90594627a"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Farhan's LinkedIn profile in a new tab"
+          >
+            LinkedIn ↗
+          </a>
+
+          <a
+            class="button"
+            href="https://github.com/farhanakhtar0107786-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Farhan's GitHub profile in a new tab"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <p>
+        © <span id="year">2026</span> Md Farhan Ansari.
+      </p>
+
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add("js");
+
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Menu";
+    }
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "Close" : "Menu";
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (
+        event.key === "Escape" &&
+        navLinks.classList.contains("open")
+      ) {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (
+      "IntersectionObserver" in window &&
+      !reducedMotion.matches
+    ) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document.querySelectorAll(".reveal").forEach(function (element) {
+        observer.observe(element);
+      });
+    }
+  </script>
+</body>
+</html>
